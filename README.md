@@ -8,7 +8,6 @@ A plant-care web app (Python Flask + SQLite): track watering, a plant journal, c
 3. Open a terminal in the project folder and run:
    ```
    pip install -r requirements.txt
-   copy .env.example .env      (Mac/Linux: cp .env.example .env)
    python app.py
    ```
 4. Open http://127.0.0.1:5000 and register an account.
