@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% block title %}Identify{% endblock %}{% block body %}
+<h1 class="page-title">Identify a plant from a photo</h1>
+<div class="page-sub">Take or upload a clear photo of a leaf or flower and we will suggest what it is.</div>
+
+<div class="card-box">
+    <form id="idForm" class="d-flex flex-wrap gap-2 align-items-center">
+        <input type="file" class="form-control" id="idFile" accept="image/jpeg,image/png,image/webp" capture="environment" style="max-width: 360px;" required>
+        <button class="btn btn-primary-bb" id="idBtn"><i class="fas fa-magnifying-glass"></i> Identify</button>
+    </form>
+    <img id="preview" alt="" class="mt-3" style="display:none; max-width: 280px; border-radius: 12px;">
+</div>
+
+<div id="idMsg"></div>
+<div id="idResults" class="row g-3"></div>
+
+<form id="addForm" method="POST" action="/add_plant" style="display:none">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <input type="hidden" name="redirect" value="dashboard.php">
+    <input type="hidden" name="plant_title" id="addTitle">
+    <input type="hidden" name="nickname" id="addNick">
+    <input type="hidden" name="water_every_days" id="addDays">
+</form>
+{% endblock %}{% block js %}{% raw %}<script>
+const file = document.getElementById('idFile');
+file.addEventListener('change', () => {
+    const f = file.files[0], img = document.getElementById('preview');
+    if (f) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
+});
+
+document.getElementById('idForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = file.files[0];
+    if (!f) return;
+    const msg = document.getElementById('idMsg'), out = document.getElementById('idResults'), btn = document.getElementById('idBtn');
+    out.innerHTML = '';
+    msg.innerHTML = '<div class="alert alert-info">Looking at your photo...</div>';
+    btn.disabled = true;
+    const form = new FormData();
+    form.append('image', f);
+    const r = await BB.api('identify', { method: 'POST', form });
+    btn.disabled = false;
+
+    if (r.status === 503 && r.data.error === 'not_configured') {
+        msg.innerHTML = `<div class="card-box"><h5><i class="fas fa-key"></i> One-time setup needed</h5>
+            <p class="mb-1">${BB.esc(r.data.message)}</p>
+            <ol class="mb-0"><li>Register for free at <a href="https://my.plantnet.org" target="_blank" rel="noopener">my.plantnet.org</a> and copy your API key.</li>
+            <li>Paste it into <code>.env</code> as <code>PLANTNET_API_KEY=...</code></li>
+            <li>Restart the Python window.</li></ol></div>`;
+        return;
+    }
+    if (!r.ok) { msg.innerHTML = '<div class="alert alert-warning">' + BB.esc(r.data.message || r.data.error || 'Something went wrong') + '</div>'; return; }
+    const list = r.data.results || [];
+    if (!list.length) { msg.innerHTML = '<div class="alert alert-warning">No match found. Try a closer, well-lit photo of a single leaf or flower.</div>'; return; }
+    msg.innerHTML = '';
+    out.innerHTML = list.map((p, i) => `
+        <div class="col-md-4"><div class="card-box h-100">
+            ${p.catalog_image ? `<img src="/static/images/${BB.esc(p.catalog_image)}" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:10px">` : ''}
+            <div class="fw-semibold">${BB.esc(p.common_name || p.scientific_name)}</div>
+            <div class="text-muted fst-italic mb-2">${BB.esc(p.scientific_name)}</div>
+            <div class="strength mb-1"><div style="width:${Number(p.score)}%"></div></div>
+            <div class="text-muted mb-3" style="font-size:13px">${Number(p.score)}% match${p.catalog_title ? ' · in our catalogue' : ''}</div>
+            <button class="btn btn-primary-bb btn-sm add-btn" data-i="${i}"><i class="fas fa-plus"></i> Add to my garden</button>
+        </div></div>`).join('');
+    out.querySelectorAll('.add-btn').forEach(b => b.addEventListener('click', () => {
+        const p = list[b.dataset.i];
+        document.getElementById('addTitle').value = p.catalog_title || '';
+        document.getElementById('addNick').value = p.catalog_title || p.common_name || p.scientific_name;
+        document.getElementById('addDays').value = p.suggested_interval || 7;
+        document.getElementById('addForm').submit();
+    }));
+});
+</script>{% endraw %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "simple.html" %}
+{% block more %}
+<form method="post" class="my-3"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="action" value="like"><button class="btn btn-outline-danger">{{ 'Unlike' if liked else 'Like' }} ({{ likes }})</button></form>
+<form method="post" class="d-flex gap-2 mb-3"><input type="hidden" name="csrf" value="{{ csrf() }}"><input class="form-control" name="body" maxlength="500" placeholder="Say something nice about this garden..." required><button class="btn btn-success">Comment</button></form>
+{% for c in comments %}<p><strong>{{ c.author_name }}</strong>: {{ c.body }}</p>{% endfor %}
+{% endblock %}

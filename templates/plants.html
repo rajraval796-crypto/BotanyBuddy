@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <title>Plants - Botany Buddy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>{% raw %}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: white;
+        background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* Animated background particles */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(159, 244, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(226, 249, 132, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 40% 20%, rgba(159, 244, 255, 0.03) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .search-box {
+      margin-top: 25px;
+      margin-right: 40px;
+      align-items: center;
+      float: right;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 18px;
+      border: 2px solid rgba(159, 244, 255, 0.3);
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 999;
+    }
+
+    .search-box:hover {
+        border-color: rgba(159, 244, 255, 0.6);
+        box-shadow: 0 10px 30px rgba(159, 244, 255, 0.3);
+    }
+
+    .search-box i {
+      color: #4CAF50;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .search-box input[type="text"] {
+      border: none;
+      outline: none;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      background: transparent;
+      width: 250px;
+    }
+
+    .search-box input[type="text"]::placeholder {
+        color: #999;
+    }
+
+    .search-box button {
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 15px;
+        margin-left: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+    }
+
+    .search-box button:hover {
+        background: linear-gradient(135deg, #66BB6A, #4CAF50);
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+
+    .search-box .clear-search {
+        color: #e74c3c;
+        margin-left: 8px;
+        font-size: 18px;
+        transition: all 0.3s ease;
+    }
+
+    .search-box .clear-search:hover {
+        transform: scale(1.2);
+        color: #c0392b;
+    }
+
+    /* View All Plants Button */
+    .view-all-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        color: white;
+        padding: 12px 28px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        border: none;
+        cursor: pointer;
+    }
+
+    .view-all-btn:hover {
+        background: linear-gradient(135deg, #66BB6A, #4CAF50);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(76, 175, 80, 0.4);
+        color: white;
+    }
+
+    .view-all-btn i {
+        margin-right: 8px;
+    }
+
+    .button-container {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    /* ===== HEADER / NAVBAR ===== */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 56px;
+        background: linear-gradient(135deg, rgba(36, 28, 80, 0.97) 0%, rgba(15, 12, 41, 0.99) 60%, rgba(26, 18, 66, 0.97) 100%);
+        backdrop-filter: blur(32px);
+        -webkit-backdrop-filter: blur(32px);
+        border-bottom: 1.5px solid rgba(159, 244, 255, 0.28);
+        box-shadow:
+            0 2px 0 rgba(226, 249, 132, 0.07),
+            0 10px 50px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(159, 244, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        animation: headerSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes headerSlide {
+        from { transform: translateY(-100%); opacity: 0; }
+        to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .nav-brand-icon {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #9ff4ff 0%, #e2f984 100%);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        color: #1a0f40;
+        box-shadow:
+            0 0 22px rgba(159, 244, 255, 0.55),
+            0 6px 20px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        flex-shrink: 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-brand:hover .nav-brand-icon {
+        transform: rotate(-8deg) scale(1.08);
+        box-shadow: 0 0 36px rgba(159, 244, 255, 0.75), 0 8px 28px rgba(0,0,0,0.4);
+    }
+
+    .nav-brand-text {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.85rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        background: linear-gradient(120deg, #ffffff 0%, #9ff4ff 50%, #e2f984 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        white-space: nowrap;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: rgba(210, 230, 255, 0.85);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding: 11px 20px;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        position: relative;
+    }
+
+    nav a i {
+        font-size: 0.82rem;
+        color: #9ff4ff;
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    nav a:hover {
+        color: #ffffff;
+        background: linear-gradient(135deg, rgba(159, 244, 255, 0.15) 0%, rgba(226, 249, 132, 0.08) 100%);
+        box-shadow:
+            inset 0 0 0 1px rgba(159, 244, 255, 0.35),
+            0 4px 18px rgba(159, 244, 255, 0.18);
+        transform: translateY(-2px);
+    }
+
+    nav a:hover i {
+        color: #e2f984;
+        transform: scale(1.2);
+    }
+
+    nav a::after { display: none; }
+    header::before { display: none; }
+
+    @keyframes slideDown {
+        from { transform: translateY(-100%); opacity: 0; }
+        to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    /* Plants Section */
+    .plants-section {
+        padding: 60px 0 100px;
+        margin-top: 30px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .plants-section .container {
+        max-width: 1600px;
+        padding: 0 30px;
+    }
+
+    .section-title {
+        text-align: center;
+        color: white;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 60px;
+        font-family: 'Playfair Display', serif;
+        background: linear-gradient(135deg, #fff, #9ff4ff, #e2f984);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        letter-spacing: 1px;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #9ff4ff, #e2f984);
+        margin: 20px auto 0;
+        border-radius: 2px;
+        box-shadow: 0 0 20px rgba(159, 244, 255, 0.5);
+    }
+
+    /* Modern Classy Plant Card */
+    .plant-card {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 
+            0 25px 50px rgba(0, 0, 0, 0.3),
+            0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+        height: 100%;
+        margin-bottom: 60px;
+        backdrop-filter: blur(10px);
+    }
+
+    /* Elegant gradient border effect */
+    .plant-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 25px;
+        padding: 2px;
+        background: linear-gradient(135deg, rgba(159, 244, 255, 0.3), rgba(226, 249, 132, 0.3));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    .plant-card:hover::before {
+        opacity: 1;
+    }
+
+    .plant-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 
+            0 35px 70px rgba(0, 0, 0, 0.4),
+            0 0 60px rgba(159, 244, 255, 0.3),
+            0 0 0 1px rgba(159, 244, 255, 0.2) inset;
+    }
+
+    /* Premium Image Container */
+    .plant-image {
+        width: 100%;
+        height: 320px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f0f4f8, #d9e8e4);
+    }
+
+    .plant-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.15) 100%);
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .plant-card:hover .plant-image::before {
+        opacity: 1;
+    }
+
+    .plant-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        filter: brightness(1) saturate(1.1);
+    }
+
+    .plant-card:hover .plant-image img {
+        filter: brightness(1.05) saturate(1.2);
+    }
+
+    /* Fallback styling */
+    .plant-image::after {
+        content: '🌿';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 100px;
+        opacity: 0.15;
+        z-index: 0;
+    }
+
+    /* Premium Content Area */
+    .plant-content {
+        padding: 35px 30px 30px;
+        color: #2c3e50;
+        position: relative;
+    }
+
+    /* Decorative corner accent */
+    .plant-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 30px;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, #4CAF50, transparent);
+        border-radius: 2px;
+    }
+
+    .plant-name {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+        font-family: 'Playfair Display', serif;
+        letter-spacing: 0.5px;
+        line-height: 1.3;
+    }
+
+    .plant-scientific {
+        font-size: 15px;
+        color: #7f8c8d;
+        font-style: italic;
+        margin-bottom: 18px;
+        font-weight: 400;
+        letter-spacing: 0.3px;
+    }
+
+    .plant-description {
+        color: #5a6c7d;
+        line-height: 1.7;
+        margin-bottom: 25px;
+        font-size: 14.5px;
+        font-weight: 400;
+    }
+
+    /* Elegant Section Styling */
+    .plant-part {
+        margin-bottom: 20px;
+        padding: 22px 24px;
+        background: linear-gradient(135deg, rgba(248, 250, 252, 0.6), rgba(240, 248, 245, 0.6));
+        border-radius: 16px;
+        border: 1px solid rgba(76, 175, 80, 0.1);
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .plant-part:hover {
+        background: linear-gradient(135deg, rgba(248, 250, 252, 0.8), rgba(240, 248, 245, 0.8));
+        border-color: rgba(76, 175, 80, 0.2);
+        transform: translateX(3px);
+    }
+
+    /* Modern accent line */
+    .plant-part::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, #4CAF50, #8BC34A);
+        border-radius: 16px 0 0 16px;
+    }
+
+    .part-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-family: 'Playfair Display', serif;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .part-title::before {
+        content: '◆';
+        color: #4CAF50;
+        font-size: 12px;
+    }
+
+    /* Premium Stats Grid */
+    .plant-stats {
+        display: grid;
+        gap: 12px;
+    }
+
+    .stat-item {
+        background: rgba(255, 255, 255, 0.6);
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(76, 175, 80, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: rgba(76, 175, 80, 0.3);
+        transform: translateX(5px);
+    }
+
+    .stat-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stat-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #4CAF50;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .plant-overview {
+        color: #5a6c7d;
+        line-height: 1.7;
+        font-size: 14.5px;
+        margin: 0;
+    }
+
+    /* Sophisticated Care Tips */
+    .care-tips {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .care-tip {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(76, 175, 80, 0.1);
+    }
+
+    .care-tip:hover {
+        background: rgba(255, 255, 255, 0.8);
+        border-color: rgba(76, 175, 80, 0.25);
+        transform: translateX(5px);
+    }
+
+    .tip-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+    }
+
+    .tip-text {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #5a6c7d;
+        font-weight: 400;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .section-title {
+            font-size: 32px;
+        }
+
+        header {
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            padding: 8px 12px;
+        }
+
+        .search-box {
+            margin-right: 0;
+            float: none;
+            margin: 15px auto 20px;
+            display: block;
+            width: fit-content;
+        }
+
+        .search-box input[type="text"] {
+            width: 180px;
+        }
+
+        .search-box button {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .plant-card {
+            margin-bottom: 30px;
+        }
+
+        .plant-image {
+            height: 250px;
+        }
+
+        .plant-content {
+            padding: 25px 20px 20px;
+        }
+
+        .plant-name {
+            font-size: 22px;
+        }
+
+        .plant-part {
+            padding: 18px 16px;
+        }
+    }
+
+    /* Alert Styling */
+    .alert {
+        background: rgba(255, 255, 255, 0.98);
+        border: 2px solid rgba(76, 175, 80, 0.4);
+        border-radius: 15px;
+        padding: 18px 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .alert strong {
+        color: #4CAF50;
+        font-weight: 700;
+    }
+
+    .alert a {
+        color: #4CAF50;
+        font-weight: 600;
+    }
+
+    .alert a:hover {
+        color: #2e7d32;
+    }
+
+    .add-garden-btn {
+        display: inline-block; background: #4CAF50; color: #fff !important; border: 0; border-radius: 25px;
+        padding: 8px 18px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer;
+        transition: transform .15s, background .15s;
+    }
+    .add-garden-btn:hover { background: #2e7d32; transform: translateY(-1px); }
+  {% endraw %}</style>
+</head>
+<body>
+    <header>
+        <a class="nav-brand" href="/">
+            <div class="nav-brand-icon"><i class="fas fa-seedling"></i></div>
+            <span class="nav-brand-text">Botany Buddy</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/plants"><i class="fas fa-leaf"></i> Plants</a></li>
+                <li><a href="/about"><i class="fas fa-users"></i> About Us</a></li>
+                <li><a href="/contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container mt-3">{% for m in get_flashed_messages() %}<div class='alert alert-info'>{{ m }}</div>{% endfor %}</div>
+    
+<div class="search-box">
+    <form method="GET" action="/plants" class="d-inline-flex align-items-center">
+        <i class="fas fa-search"></i>
+        <input type="text" name="search" placeholder="Search plants..." 
+               value="{{ search }}">
+        <button type="submit">Search</button>
+        {% if search %}
+            <a href="/plants" class="clear-search text-decoration-none" title="Clear search">
+                <i class="fas fa-times-circle"></i>
+            </a>
+        {% endif %}
+    </form>
+</div>
+<div style="clear: both;"></div>
+
+
+
+<!-- Plants Section -->
+<div class="plants-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="section-title">
+                    {{ 'Search Results' if search else 'All Plants' if show_all else 'Featured Plants' }}
+                </h2>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    {% if search %}
+                        <div class="alert text-center mb-5">
+                            Showing results for: <strong>{{ search }}</strong>
+                            <a href="/plants" class="ms-2 text-decoration-none">(Show featured plants)</a>
+                        </div>
+                    {% endif %}
+                    
+                    {% if not show_all and not search %}
+                        <div class="button-container">
+                            <a href="/plants?show_all=1" class="view-all-btn">
+                                <i class="fas fa-th"></i> View All Plants
+                            </a>
+                        </div>
+                    {% endif %}
+                    
+                    {% if show_all %}
+                        <div class="button-container">
+                            <a href="/plants" class="view-all-btn">
+                                <i class="fas fa-star"></i> Show Featured Plants Only
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="row {{ 'justify-content-center' if search and plants|length == 1 }}" id="plantsGrid" style="row-gap: 30px;">
+            {% if plants %}
+                {% for row in plants %}
+                    
+                    <div class="{{ 'col-md-10 col-lg-8 mx-auto' if search and plants|length == 1 else 'col-lg-4 col-md-6 col-sm-12' }}">
+                        <div class="plant-card">
+                            <div class="plant-image">
+                                <img src="/static/images/{{ row.image }}" 
+                                     alt="{{ row.title }}" 
+                                     onerror="this.onerror=null;this.src='https://placehold.co/400x320/4CAF50/ffffff?text={{ row.title|urlencode }}';">
+                            </div>
+                            <div class="plant-content">
+                                <h3 class="plant-name">{{ row.title }}</h3>
+                                <p class="plant-scientific">
+                                    {{ row.scientific_name }}
+                                </p>
+                                <p class="plant-description">{{ row.ovr1 }}</p>
+
+                                {% if session.id %}
+                                <form method="POST" action="/add_plant" class="mb-3">
+                                    <input type="hidden" name="csrf" value="{{ csrf() }}">
+                                    <input type="hidden" name="redirect" value="{{ request.full_path }}">
+                                    <input type="hidden" name="plant_title" value="{{ row.title }}">
+                                    <input type="hidden" name="nickname" value="{{ row.title }}">
+                                    <button type="submit" class="add-garden-btn"><i class="fas fa-plus"></i> Add to my garden</button>
+                                </form>
+                                {% else %}
+                                <p class="mb-3"><a href="/login" class="add-garden-btn"><i class="fas fa-right-to-bracket"></i> Log in to add</a></p>
+                                {% endif %}
+                                
+                                <!-- Part 1: Plant Requirements -->
+                                <div class="plant-part part-1">
+                                    <h4 class="part-title">Plant Requirements</h4>
+                                    <div class="plant-stats">
+                                        {% for part in (row.req or '').split(';') if part.strip() %}{% set kv = part.split(':',1) %}
+                                        <div class="stat-item">
+                                            <div class="stat-content">
+                                                <span class="stat-label">{{ kv[0].strip() }}</span>
+                                                <span class="stat-value">{{ kv[1].strip() if kv|length > 1 }}</span>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <!-- Part 2: Plant Overview -->
+                                <div class="plant-part part-2">
+                                    <h4 class="part-title">Overview</h4>
+                                    <p class="plant-overview">{{ row.ovr2 }}</p>
+                                </div>
+
+                                <!-- Part 3: Care Tips -->
+                                <div class="plant-part part-3">
+                                    <h4 class="part-title">Care Tips</h4>
+                                    <div class="care-tips">
+                                        {% if row.tip1 %}
+                                        <div class="care-tip">
+                                            <span class="tip-icon">{{ row.tip1_icon }}</span>
+                                            <span class="tip-text">{{ row.tip1 }}</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        {% if row.tip2 %}
+                                        <div class="care-tip">
+                                            <span class="tip-icon">{{ row.tip2_icon }}</span>
+                                            <span class="tip-text">{{ row.tip2 }}</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        {% if row.tip3 %}
+                                        <div class="care-tip">
+                                            <span class="tip-icon">{{ row.tip3_icon }}</span>
+                                            <span class="tip-text">{{ row.tip3 }}</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        {% if row.tip4 %}
+                                        <div class="care-tip">
+                                            <span class="tip-icon">{{ row.tip4_icon }}</span>
+                                            <span class="tip-text">{{ row.tip4 }}</span>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-white py-5">
+                    <i class="fas fa-search" style="font-size: 48px; opacity: 0.5; margin-bottom: 20px;"></i>
+                    <h3>No plants found matching your search.</h3>
+                    <p style="opacity: 0.8;">Try searching with different keywords</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

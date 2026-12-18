@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign Up - Botany Buddy</title>
+    <style>{% raw %}
+        /* Your existing CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("/static/images/img2.png");
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .registration-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4444, #ffaa00, #88dd00);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+            accent-color: rgba(76, 175, 80, 0.8);
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .checkbox-group a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: underline;
+        }
+
+        .checkbox-group a:hover {
+            color: white;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            background: rgba(76, 175, 80, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: rgba(76, 175, 80, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-section {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .login-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            transform: scale(1.05);
+        }
+
+        .show-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .show-password:hover {
+            color: white;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+         .response-message { /* New CSS for messages */
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .response-message p {
+            margin: 0;
+        }
+        .response-message p[style*="color:red"] {
+            background-color: rgba(255, 0, 0, 0.2);
+        }
+        .response-message p[style*="color:green"] {
+            background-color: rgba(0, 255, 0, 0.2);
+        }
+
+        @media (max-width: 520px) {
+            .registration-container {
+                margin: 20px;
+                padding: 30px 20px;
+                max-width: none;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .logo {
+                font-size: 40px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .checkbox-group input[type="checkbox"] {
+                align-self: flex-start;
+            }
+        }
+
+        /* Animation for form appearance */
+        .registration-container {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    {% endraw %}</style>
+</head>
+<body>
+    <div class="registration-container">
+        <div class="logo-section">
+            <div class="logo">🌱</div>
+            <h1 class="logo-text">Botany Buddy</h1>
+            <p class="tagline">Join our growing community</p>
+        </div>
+
+        <p class="form-note">Create your account and start your plant journey</p>
+
+        <!-- Display the message here -->
+        {% for m in get_flashed_messages() %}<div class='response-message'>{{ m }}</div>{% endfor %}
+
+        <form id="registrationForm" action="/register" method="POST"><input type="hidden" name="csrf" value="{{ csrf() }}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <div class="input-container">
+                        <input type="text" id="firstName" name="firstName" placeholder="Jethalal    " required value="{{ request.form.firstName }}">
+                        <span class="input-icon">👤</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <div class="input-container">
+                        <input type="text" id="lastName" name="lastName" placeholder="Gada" required value="{{ request.form.lastName }}">
+                        <span class="input-icon">👤</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-container">
+                    <input type="email" id="email" name="email" placeholder="jetha@example.com" required value="{{ request.form.email }}">
+                    <span class="input-icon">📧</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-container">
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                    <button type="button" class="show-password" onclick="togglePassword('password')">👁️</button>
+                </div>
+                <div class="password-strength">
+                    <div id="strengthText">Password strength: Weak</div>
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="input-container">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    <button type="button" class="show-password" onclick="togglePassword('confirmPassword')">👁️</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Gardening Experience</label>
+                <div class="input-container">
+                    <select id="experience" name="experience" required>
+                        <option value="">Select your experience level</option>
+                        <option value="beginner" {{ 'selected' if request.form.experience == 'beginner' }}>🌱 Beginner - Just starting out</option>
+                        <option value="intermediate" {{ 'selected' if request.form.experience == 'intermediate' }}>🌿 Intermediate - Some experience</option>
+                        <option value="advanced" {{ 'selected' if request.form.experience == 'advanced' }}>🌳 Advanced - Green thumb expert</option>
+                        <option value="professional" {{ 'selected' if request.form.experience == 'professional' }}>🏆 Professional - Plant scientist/horticulturist</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <button type="submit" class="register-btn" id="registerBtn">
+                🌿 Create My Garden Account
+            </button>
+        </form>
+
+        <div class="login-section">
+            <p>Already have an account?</p>
+            <a href="/login" class="login-btn">Sign In Here</a>
+        </div>
+    </div>
+
+    <script>{% raw %}
+        // --- IMPORTANT: Removed the client-side form submission listener (e.preventDefault) ---
+        // PHP now handles the form submission and redirection.
+
+        let passwordToggles = {};
+
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleBtn = passwordInput.parentElement.querySelector('.show-password');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+                passwordToggles[fieldId] = true;
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+                passwordToggles[fieldId] = false;
+            }
+        }
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            let feedback = '';
+
+            if (password.length >= 8) strength += 1;
+            if (password.match(/[a-z]/)) strength += 1;
+            if (password.match(/[A-Z]/)) strength += 1;
+            if (password.match(/[0-9]/)) strength += 1;
+            if (password.match(/[^a-zA-Z0-9]/)) strength += 1;
+
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+
+            switch (strength) {
+                case 0:
+                case 1:
+                    feedback = 'Password strength: Very Weak';
+                    strengthBar.style.width = '20%';
+                    strengthBar.style.background = '#ff4444';
+                    break;
+                case 2:
+                    feedback = 'Password strength: Weak';
+                    strengthBar.style.width = '40%';
+                    strengthBar.style.background = '#ff6644';
+                    break;
+                case 3:
+                    feedback = 'Password strength: Fair';
+                    strengthBar.style.width = '60%';
+                    strengthBar.style.background = '#ffaa00';
+                    break;
+                case 4:
+                    feedback = 'Password strength: Good';
+                    strengthBar.style.width = '80%';
+                    strengthBar.style.background = '#88dd00';
+                    break;
+                case 5:
+                    feedback = 'Password strength: Strong';
+                    strengthBar.style.width = '100%';
+                    strengthBar.style.background = '#44aa44';
+                    break;
+            }
+
+            strengthText.textContent = feedback;
+            return strength;
+        }
+
+        // --- Removed the client-side showAlert function as we use PHP for messages now ---
+        // function showAlert(message) { alert(message); }
+
+        // Event listeners
+        document.getElementById('password').addEventListener('input', function(e) {
+            checkPasswordStrength(e.target.value);
+        });
+
+        // Initialize password strength check
+        document.addEventListener('DOMContentLoaded', function() {
+            checkPasswordStrength('');
+        });
+    {% endraw %}</script>
+</body>
+</html>

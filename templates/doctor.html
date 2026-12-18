@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block title %}Doctor{% endblock %}{% block body %}
+<h1 class="page-title">Plant doctor 🩺</h1>
+<div class="page-sub">Tick everything you notice on your plant. We will suggest the most likely causes and what to do.</div>
+
+<div class="card-box">
+    <div id="symptoms" class="symptom-grid"><span class="text-muted">Loading symptoms...</span></div>
+    <button class="btn btn-primary-bb mt-3" id="diagnose" disabled><i class="fas fa-stethoscope"></i> Diagnose</button>
+</div>
+<div id="docMsg"></div>
+<div id="docResults"></div>
+<p class="text-muted" style="font-size:13px">This is general guidance, not a guarantee. If a plant keeps getting worse, ask a local nursery.</p>
+{% endblock %}{% block js %}{% raw %}<script>
+(async function () {
+    const box = document.getElementById('symptoms'), btn = document.getElementById('diagnose');
+    const r = await BB.api('doctor_symptoms');
+    if (!r.ok) { box.innerHTML = '<span class="text-warning">' + BB.esc(r.data.message || r.data.error) + '</span>'; return; }
+    box.innerHTML = r.data.symptoms.map(s =>
+        `<label class="symptom-opt"><input type="checkbox" value="${BB.esc(s.id)}"> <span>${BB.esc(s.label)}</span></label>`).join('');
+    btn.disabled = false;
+
+    btn.addEventListener('click', async () => {
+        const chosen = [...box.querySelectorAll('input:checked')].map(i => i.value);
+        const msg = document.getElementById('docMsg'), out = document.getElementById('docResults');
+        out.innerHTML = '';
+        if (!chosen.length) { msg.innerHTML = '<div class="alert alert-warning">Tick at least one symptom.</div>'; return; }
+        msg.innerHTML = '';
+        const d = await BB.api('doctor', { method: 'POST', json: { symptoms: chosen } });
+        if (!d.ok) { msg.innerHTML = '<div class="alert alert-warning">' + BB.esc(d.data.message || d.data.error) + '</div>'; return; }
+        out.innerHTML = d.data.causes.map((c, i) => `
+            <div class="card-box">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <h5 class="mb-1">${i === 0 ? '🥇 ' : ''}${BB.esc(c.name)}</h5>
+                    <span class="badge-soft">${Number(c.strength)}% match</span>
+                </div>
+                <div class="strength mb-2"><div style="width:${Number(c.strength)}%"></div></div>
+                <p class="mb-2">${BB.esc(c.summary)}</p>
+                <div class="text-muted mb-2" style="font-size:13px">Matches: ${c.matched.map(BB.esc).join(', ')}</div>
+                <strong>What to do</strong>
+                <ul class="mb-0">${c.fixes.map(f => '<li>' + BB.esc(f) + '</li>').join('')}</ul>
+            </div>`).join('') || '<div class="alert alert-info">No likely cause found.</div>';
+        out.scrollIntoView({ behavior: 'smooth' });
+    });
+})();
+</script>{% endraw %}{% endblock %}

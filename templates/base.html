@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf() }}"><title>{% block title %}Dashboard{% endblock %} - Botany Buddy</title>
+    <script>
+        // apply the saved theme before the page paints (no white flash in dark mode)
+        (function () {
+            var t = 'light';
+            try { t = localStorage.getItem('bb-theme') || 'light'; } catch (e) {}
+            document.documentElement.setAttribute('data-bs-theme', t);
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/assets/app.css" rel="stylesheet">
+</head><body><div class="app-shell"><aside class="app-sidebar"><a class="brand" href="/dashboard"><i class="fas fa-seedling"></i> <span>Botany Buddy</span></a>
+<nav class="side-nav"><a class="sidebar-item {{ 'active' if request.path == '/dashboard' }}" href="/dashboard"><i class="fas fa-th-large"></i><span>Dashboard</span></a><a class="sidebar-item {{ 'active' if request.path == '/calendar' }}" href="/calendar"><i class="fas fa-calendar-alt"></i><span>Calendar</span></a><a class="sidebar-item {{ 'active' if request.path == '/stats' }}" href="/stats"><i class="fas fa-chart-line"></i><span>Statistics</span></a><a class="sidebar-item {{ 'active' if request.path == '/identify' }}" href="/identify"><i class="fas fa-camera"></i><span>Identify a plant</span></a><a class="sidebar-item {{ 'active' if request.path == '/doctor' }}" href="/doctor"><i class="fas fa-stethoscope"></i><span>Plant doctor</span></a><a class="sidebar-item {{ 'active' if request.path == '/assistant' }}" href="/assistant"><i class="fas fa-comments"></i><span>Ask Botany Buddy</span></a><a class="sidebar-item {{ 'active' if request.path == '/plants' }}" href="/plants"><i class="fas fa-seedling"></i><span>Plant catalogue</span></a><a class="sidebar-item {{ 'active' if request.path == '/settings' }}" href="/settings"><i class="fas fa-cog"></i><span>Settings</span></a>{% if is_admin() %}<a class="sidebar-item" href="/admin"><i class="fas fa-user-shield"></i><span>Admin</span></a>{% endif %}<a class="sidebar-item" href="/"><i class="fas fa-home"></i><span>Home</span></a></nav>
+<div class="side-bottom"><button type="button" class="sidebar-item theme-toggle" id="themeToggle"><i class="fas fa-moon"></i><span>Dark mode</span></button>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="sidebar-item logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button></form></div></aside>
+<main class="app-main">{% for m in get_flashed_messages() %}<div class="alert alert-info">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></div><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script><script src="/static/assets/app.js"></script>{% block js %}{% endblock %}</body></html>

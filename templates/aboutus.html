@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ABOUT US</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">{% raw %}{% endraw %}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Caveat:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>{% raw %}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 1.5s; }
+        .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 2.5s; }
+        .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 3.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+            /* ===== HEADER / NAVBAR ===== */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 56px;
+        background: linear-gradient(135deg, rgba(36, 28, 80, 0.97) 0%, rgba(15, 12, 41, 0.99) 60%, rgba(26, 18, 66, 0.97) 100%);
+        backdrop-filter: blur(32px);
+        -webkit-backdrop-filter: blur(32px);
+        border-bottom: 1.5px solid rgba(159, 244, 255, 0.28);
+        box-shadow:
+            0 2px 0 rgba(226, 249, 132, 0.07),
+            0 10px 50px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(159, 244, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        animation: headerSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes headerSlide {
+        from { transform: translateY(-100%); opacity: 0; }
+        to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .nav-brand-icon {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #9ff4ff 0%, #e2f984 100%);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        color: #1a0f40;
+        box-shadow:
+            0 0 22px rgba(159, 244, 255, 0.55),
+            0 6px 20px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        flex-shrink: 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-brand:hover .nav-brand-icon {
+        transform: rotate(-8deg) scale(1.08);
+        box-shadow: 0 0 36px rgba(159, 244, 255, 0.75), 0 8px 28px rgba(0,0,0,0.4);
+    }
+
+    .nav-brand-text {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.85rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        background: linear-gradient(120deg, #ffffff 0%, #9ff4ff 50%, #e2f984 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        white-space: nowrap;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: rgba(210, 230, 255, 0.85);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding: 11px 20px;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        position: relative;
+    }
+
+    nav a i {
+        font-size: 0.82rem;
+        color: #9ff4ff;
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    nav a:hover {
+        color: #ffffff;
+        background: linear-gradient(135deg, rgba(159, 244, 255, 0.15) 0%, rgba(226, 249, 132, 0.08) 100%);
+        box-shadow:
+            inset 0 0 0 1px rgba(159, 244, 255, 0.35),
+            0 4px 18px rgba(159, 244, 255, 0.18);
+        transform: translateY(-2px);
+    }
+
+    nav a:hover i {
+        color: #e2f984;
+        transform: scale(1.2);
+    }
+
+    nav a::after  { display: none; }
+    header::before { display: none; }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #ffb142;
+            margin-top: 30px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(241, 196, 15, 0.5);
+            font-size: 2.8rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .main-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb142, #f39c12, #ffb142);
+            border-radius: 2px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #ffb142; }
+            to { box-shadow: 0 0 20px #ffb142, 0 0 30px #f39c12; }
+        }
+
+        h2 {
+            font-family: 'Caveat', cursive;
+            color: #ffb142;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 1px 1px 4px #f1c40f;
+            font-size: 1.8rem;
+        }
+
+        h5 {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(196, 247, 217, 0.8);
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 2;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            letter-spacing: 0.3px;
+        }
+
+        .intro-text {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            color: #c4f7d9;
+            text-align: center;
+            padding: 0 20px;
+            text-shadow: 0 0 5px rgba(196, 247, 217, 0.5);
+        }
+
+        .section-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px 35px;
+            margin: 20px;
+            min-height: 420px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(159, 244, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .section-box:hover::before {
+            left: 100%;
+        }
+
+        .section-box:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(159, 244, 255, 0.5);
+            box-shadow: 0 15px 45px rgba(159, 244, 255, 0.3), 
+                        0 0 30px rgba(226, 249, 132, 0.2);
+        }
+
+        .section-box2 {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .section-box2:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(159, 244, 255, 0.4);
+        }
+
+        .highlight-border {
+            border: 2px solid rgba(226, 249, 132, 0.3);
+            background: linear-gradient(135deg, rgba(226, 249, 132, 0.1), rgba(159, 244, 255, 0.1));
+            padding: 25px 30px !important;
+            min-height: auto !important;
+        }
+
+        .highlight-border h5 {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .highlight-border p {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .highlight-border:hover {
+            border-color: rgba(226, 249, 132, 0.6);
+            box-shadow: 0 15px 45px rgba(226, 249, 132, 0.3);
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid rgba(159, 244, 255, 0.5);
+            margin-bottom: 25px;
+            box-shadow: 0 0 30px rgba(159, 244, 255, 0.6),
+                        0 0 60px rgba(226, 249, 132, 0.3);
+            transition: all 0.4s ease;
+            object-fit: cover;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 40px rgba(159, 244, 255, 0.8),
+                        0 0 80px rgba(226, 249, 132, 0.5);
+        }
+
+        .carousel-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid rgba(159, 244, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-image:hover {
+            transform: scale(1.05);
+            border-color: rgba(226, 249, 132, 0.5);
+        }
+
+        .plant-info {
+            min-height: 500px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+        }
+
+        .carousel-indicators button {
+            background-color: rgba(226, 249, 132, 0.5);
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+        }
+
+        .carousel-indicators button.active {
+            background-color: #e2f984;
+            box-shadow: 0 0 10px #e2f984;
+        }
+
+        .icon-float {
+            display: inline-block;
+            animation: float-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes float-icon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .profile-img { width: 120px; height: 120px; }
+            header { padding: 20px; flex-direction: column; gap: 20px; }
+            nav ul { gap: 15px; }
+            .section-box, .section-box2 { margin: 10px; padding: 20px; }
+        }
+    {% endraw %}</style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header>
+        <a class="nav-brand" href="/">
+            <div class="nav-brand-icon"><i class="fas fa-seedling"></i></div>
+            <span class="nav-brand-text">Botany Buddy</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/plants"><i class="fas fa-leaf"></i> Plants</a></li>
+                <li><a href="/about"><i class="fas fa-users"></i> About Us</a></li>
+                <li><a href="/contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <center>
+        <h1 class="main-title">ABOUT US</h1>
+        <p class="intro-text">
+            We provide tailored guidance to help your green companions stay healthy and vibrant. 
+            Whether you're a seasoned gardener or just starting out, Botany Buddy makes plant care easy and enjoyable.
+        </p>
+    </center>
+
+    <div class="row" style="margin: 20px auto;">
+        <div class="our-team text-center">
+            <center>
+                <h1><i class="fas fa-users icon-float"></i> OUR TEAM</h1>
+            </center>
+        </div>
+    </div>
+
+    <!-- First Row - Original 2 Members -->
+    <div class="row" style="margin: 20px 150px 40px;">
+        <div class="col-lg-6">
+            <div class="section-box text-center">
+                <center><img src="/static/profile picture.jpg" alt="Profile Raj Raval" class="profile-img"/></center>
+                <h5><i class="fas fa-user-tie"></i> RAJ RAVAL</h5>
+                <p>
+                    Hello! I'm RAJ RAVAL, the founder of Botany Buddy, and I'm dedicated to making plant 
+                    care accessible and enjoyable for everyone. I created Botany Buddy because I saw a need for
+                     reliable, personalized advice that goes beyond generic tips. My goal is to be your trusted 
+                     partner in plant parenthood, providing you with the specific guidance you need to keep
+                     your plants vibrant and healthy.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="section-box text-center">
+                <center><img src="/static/profile picture.jpg" alt="Profile Tirth Rathod" class="profile-img" /></center>
+                <h5><i class="fas fa-cog"></i> TIRTH RATHOD</h5>
+                <p>
+                    Hi, I'm TIRTH RATHOD, and I'm the co-founder of Botany Buddy.
+                    My role is to ensure that our platform runs smoothly and efficiently, 
+                    so you can focus on what you love most: caring for your plants. With a background in 
+                    technology and a passion for gardening, I'm here to support our users with any technical 
+                    questions or issues they may encounter.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Row - 3 New Members -->
+    <div class="row" style="margin: 20px 150px 40px;">
+        <div class="col-lg-4">
+            <div class="section-box text-center">
+                <center><img src="/static/profile picture.jpg" alt="Profile Ananya Shah" class="profile-img"/></center>
+                <h5><i class="fas fa-microscope"></i> +TIRH HINGU </h5>
+                <p>
+                    Hi! I'm TIRTH HINGU , and I manage the research and content development at Botany Buddy. I ensure that
+                     all plant information is collected from reliable sources and presented in a simple, easy-to-understand format.
+                     My goal is to make plant knowledge accessible and helpful for everyone.
+                    I'm passionate about helping people connect with nature.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="section-box text-center">
+                <center><img src="/static/profile picture.jpg" alt="Profile Kenil Shiyal" class="profile-img" /></center>
+                <h5><i class="fas fa-code"></i> KENIL SHIYAL</h5>
+                <p>
+                    Hello, I'm KENIL SHIYAL, the backend engineer at Botany Buddy. 
+                    I specialize in building the robust infrastructure that powers our platform's 
+                    smart features and plant care reminders. My focus is on creating seamless 
+                    experiences through efficient database management and API development, 
+                    ensuring you get timely and accurate care notifications.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="section-box text-center">
+                <center><img src="/static/profile picture.jpg" alt="Profile Ronesh Sarvaiya" class="profile-img" /></center>
+                <h5><i class="fas fa-users-cog"></i> RONESH SARVAIYA</h5>
+                <p>
+                    Hey there! I'm Sarvaiya Ronesh, responsible for researching and organizing plant-related content at Botany Buddy. 
+                    I make sure the information is accurate, reliable, and easy for users to understand. My goal is to provide helpful 
+                    and practical plant care knowledge. I'm passionate about helping people understand their plants better and fostering a community of plant lovers.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin: 20px 150px;">
+        <div class="col-lg-6">
+            <div class="section-box highlight-border text-center">
+                <h5><i class="fas fa-bullseye"></i> GOAL</h5>
+                <p>To be the premier online resource for accurate and comprehensive botanical knowledge, helping 
+                    individuals confidently identify, understand, and care for plants of all kinds.</p>
+            </div>
+            <div class="section-box highlight-border text-center">
+                <h5><i class="fas fa-eye"></i> VISION</h5>
+                <p>To cultivate a global community of informed plant lovers who actively contribute to
+                     the appreciation and preservation of botanical diversity.</p>
+            </div>
+            <div class="section-box highlight-border text-center">
+                <h5><i class="fas fa-rocket"></i> MISSION</h5>
+                <p>To provide clear, accurate, and engaging botanical information, practical plant care tips 
+                and a supportive community through our website, Botany Buddy. We strive to be your go-to resource for all things green.</p>
+            </div>
+            <div class="section-box highlight-border text-center">
+                <h5><i class="fas fa-heart"></i> VALUES</h5>
+                <p>
+                    <i class="fas fa-check-circle"></i> <strong>Accuracy:</strong> We prioritize providing precise and reliable botanical information.<br />
+                    <i class="fas fa-universal-access"></i> <strong>Accessibility:</strong> We aim to make plant knowledge easy to understand and available to everyone.<br />
+                    <i class="fas fa-users"></i> <strong>Community:</strong> We foster a supportive environment where plant enthusiasts can share and learn together.<br />
+                    <i class="fas fa-leaf"></i> <strong>Sustainability:</strong> We promote practices that support the health of our planet and its ecosystems.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div id="plantCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000" aria-label="Plant information carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#plantCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#plantCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                </div>
+            
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="section-box2 plant-info text-center">
+                            <img src="/static/tulsi.webp" alt="Tulsi Plant" class="carousel-image" />
+                            <h5><i class="fas fa-seedling"></i> Plant Name: Basil/Tulsi</h5>
+                            <p><strong><i class="fas fa-info-circle"></i> Overview:</strong> Basil is a fragrant, fast-growing annual herb commonly used in cooking, especially in Italian and Thai cuisines. It thrives in warm weather and plenty of sunlight. There are several varieties like Genovese, Thai, Lemon, and Purple basil.</p>
+                            <p><strong><i class="fas fa-tint"></i> Water Schedule:</strong> Indoors: Generally, water every 2-3 days, or when the top inch of soil feels dry to the touch.<br />
+                               Outdoors: During hot, dry spells, you might need to water daily. In cooler weather or if there's been rain, every 2-4 days should suffice.</p>
+                            <p><strong><i class="fas fa-heart"></i> Care Tips:</strong> 1. Sunlight: Basil loves sunlight! Aim for at least 6-8 hours of direct sun per day.<br />
+                               2. Soil: Use well-draining, fertile soil with a slightly acidic to neutral pH (6.0-7.0).<br />
+                               3. Fertilizing: Use balanced liquid fertilizer every 2-4 weeks or amend soil with compost.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="section-box2 plant-info text-center">
+                            <img src="/static/rose2.jpg" alt="Rose Plant" class="carousel-image" />
+                            <h5><i class="fas fa-rose"></i> Plant Name: Rose</h5>
+                            <p><strong><i class="fas fa-info-circle"></i> Overview:</strong> Roses are woody perennial flowering plants, cherished for their beauty and fragrance. With thousands of cultivars, they range from compact miniatures to sprawling climbers.
+                                 They bloom in various colors and forms, often symbolizing love and elegance.</p>
+                            <p><strong><i class="fas fa-tint"></i> Water Schedule:</strong> Deep watering 1 or 2 times a week depending on climate. Water at the base early in the morning to prevent fungal issues.</p>
+                            <p><strong><i class="fas fa-heart"></i> Care Tips:</strong> 1. Feed regularly with balanced rose fertilizer every 4 or 6 weeks.<br>
+                               2. Sunlight: Roses need minimum 6-8 hours of direct sunlight for abundant blooms.<br>
+                               3. Soil: Well-draining fertile loamy soil rich in organic matter; pH slightly acidic (6.0-6.5).</p>
+                        </div>
+                    </div>
+                </div>
+            
+                <button class="carousel-control-prev" type="button" data-bs-target="#plantCarousel" data-bs-slide="prev" aria-label="Previous">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#plantCarousel" data-bs-slide="next" aria-label="Next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <p style="color: aliceblue;"><center><i class="fas fa-copyright"></i>2026 Botany Collection. All Rights Reserved. <i class="fas fa-leaf"></i></center></p>
+    </footer>
+</body>
+</html>

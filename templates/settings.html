@@ -1,0 +1,93 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}{% block body %}
+<h1 class="page-title">Settings</h1>
+<div class="page-sub">Your city, reminders and sharing.</div>
+
+<form method="POST" action="/settings" id="settingsForm">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <input type="hidden" name="latitude" id="lat" value="{{ s.latitude or '' }}">
+    <input type="hidden" name="longitude" id="lon" value="{{ s.longitude or '' }}">
+    <input type="hidden" name="city" id="cityHidden" value="{{ s.city or '' }}">
+
+    <div class="card-box">
+        <h5><i class="fas fa-location-dot"></i> My city (live weather)</h5>
+        <p class="text-muted">Used for the weather card and for <strong>smart watering</strong>: hot weeks shorten the interval, cool weeks stretch it, and outdoor plants skip watering when rain is coming.</p>
+        <div class="input-group mb-2" style="max-width: 520px;">
+            <input type="text" class="form-control" id="citySearch" placeholder="Type a city, e.g. Mumbai" value="{{ s.city or '' }}">
+            <button class="btn btn-ghost" type="button" id="cityFind"><i class="fas fa-search"></i> Find</button>
+        </div>
+        <div id="cityResults" class="mb-2"></div>
+        <div id="cityChosen" class="text-muted">
+            {% if s.city %}Current: <strong>{{ s.city }}</strong>{% else %}No city chosen yet.{% endif %}
+        </div>
+    </div>
+
+    <div class="card-box">
+        <h5><i class="fas fa-envelope"></i> E-mail reminders</h5>
+        <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="email_reminders" name="email_reminders" value="1" {{ 'checked' if s.email_reminders }}>
+            <label class="form-check-label" for="email_reminders">Email me every morning when plants need care</label>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="testMail"><i class="fas fa-paper-plane"></i> Send me a test email now</button>
+        <div id="testMailMsg" class="mt-2 text-muted"></div>
+    </div>
+
+    <div class="card-box">
+        <h5><i class="fas fa-share-nodes"></i> Share my garden</h5>
+        <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="garden_public" name="garden_public" value="1" {{ 'checked' if s.garden_public }}>
+            <label class="form-check-label" for="garden_public">Let anyone with my link view my garden (friends can like and comment when logged in)</label>
+        </div>
+        {% if url %}
+            <div class="input-group mb-2" style="max-width: 640px;">
+                <input type="text" class="form-control" id="publicUrl" value="{{ url }}" readonly>
+                <button type="button" class="btn btn-ghost" id="copyUrl">Copy</button>
+            </div>
+            <div class="qr-box" id="gardenQr"></div>
+            {% if not s.garden_public %}<div class="text-muted mt-1">The link only works while sharing is switched on.</div>{% endif %}
+        {% else %}
+            <div class="text-muted">Switch it on and save to get your link and QR code.</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary-bb">Save settings</button>
+</form>
+{% endblock %}{% block js %}<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>const PUBLIC_URL = {{ url|tojson }};</script>{% raw %}<script>
+const find = document.getElementById('cityFind');
+const resultsBox = document.getElementById('cityResults');
+
+async function searchCity() {
+    const q = document.getElementById('citySearch').value.trim();
+    if (q.length < 2) return;
+    resultsBox.innerHTML = '<span class="text-muted">Searching...</span>';
+    const r = await BB.api('geocode', { params: { q } });
+    if (!r.ok) { resultsBox.innerHTML = '<span class="text-warning">' + BB.esc(r.data.message || r.data.error) + '</span>'; return; }
+    const list = r.data.results || [];
+    if (!list.length) { resultsBox.innerHTML = '<span class="text-warning">No place found (or the weather service is unreachable). Try another spelling.</span>'; return; }
+    resultsBox.innerHTML = list.map((c, i) =>
+        `<div><button type="button" class="btn btn-sm btn-ghost mb-1 pick" data-i="${i}">${BB.esc([c.name, c.region, c.country].filter(Boolean).join(', '))}</button></div>`).join('');
+    resultsBox.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+        const c = list[b.dataset.i];
+        document.getElementById('lat').value = c.latitude;
+        document.getElementById('lon').value = c.longitude;
+        document.getElementById('cityHidden').value = [c.name, c.country].filter(Boolean).join(', ');
+        document.getElementById('cityChosen').innerHTML = '<i class="fas fa-check text-success"></i> Selected: <strong>' + BB.esc([c.name, c.region, c.country].filter(Boolean).join(', ')) + '</strong> - press Save.';
+        resultsBox.innerHTML = '';
+    }));
+}
+find.addEventListener('click', searchCity);
+document.getElementById('citySearch').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchCity(); } });
+
+document.getElementById('testMail').addEventListener('click', async () => {
+    const msg = document.getElementById('testMailMsg');
+    msg.textContent = 'Sending...';
+    const r = await BB.api('reminder_test', { method: 'POST' });
+    if (!r.ok) { msg.textContent = r.data.message || r.data.error || 'Could not send.'; return; }
+    msg.textContent = r.data.where === 'smtp'
+        ? 'Sent! Check your inbox (and spam folder).'
+        : 'E-mail is not configured, so it was saved to: ' + r.data.where;
+});
+
+const copy = document.getElementById('copyUrl');
+if (copy) copy.addEventListener('click', () => { navigator.clipboard.writeText(PUBLIC_URL).then(() => BB.toast('Link copied')); });
+if (PUBLIC_URL && document.getElementById('gardenQr')) new QRCode(document.getElementById('gardenQr'), { text: PUBLIC_URL, width: 140, height: 140 });
+</script>{% endraw %}{% endblock %}

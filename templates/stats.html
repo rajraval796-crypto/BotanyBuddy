@@ -1,0 +1,86 @@
+{% extends "base.html" %}{% block title %}Stats{% endblock %}{% block body %}
+<h1 class="page-title">Your care statistics</h1>
+<div class="page-sub">How well are you looking after your garden?</div>
+
+<div id="statsError" class="alert alert-warning" style="display:none"></div>
+
+<div class="row g-3 mb-2">
+    <div class="col-6 col-lg-3"><div class="card-box stat-tile"><div class="num" id="tScore">-</div><div class="lbl">Care score <span id="tGrade"></span></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card-box stat-tile"><div class="num" id="tStreak">-</div><div class="lbl">Day streak 🔥</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card-box stat-tile"><div class="num" id="tWater">-</div><div class="lbl">Waterings (30 days)</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card-box stat-tile"><div class="num" id="tOver">-</div><div class="lbl">Plants overdue</div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-box">
+            <h5>Care actions per day (last 30 days)</h5>
+            <canvas id="dailyChart" height="130"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-box">
+            <h5>Most neglected plant</h5>
+            <div id="neglected" class="mt-2 text-muted">-</div>
+        </div>
+        <div class="card-box">
+            <h5>Waterings per plant</h5>
+            <canvas id="plantChart" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card-box">
+    <h5>How is the care score worked out?</h5>
+    <p class="mb-0 text-muted">Every plant that is on time scores 100. A plant loses 20 points for each day its watering is overdue. The care score is the average over all your plants.
+    The streak counts the days in a row you did at least one care job (watering, fertilising, pruning or repotting).</p>
+</div>
+{% endblock %}{% block js %}{% raw %}<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+let charts = [];
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+function draw(s) {
+    charts.forEach(c => c.destroy());
+    charts = [];
+    const text = cssVar('--muted'), grid = cssVar('--border');
+    Chart.defaults.color = text;
+    const labels = s.daily.map(d => new Date(d.date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }));
+    charts.push(new Chart(document.getElementById('dailyChart'), {
+        type: 'bar',
+        data: { labels, datasets: [
+            { label: 'Watering', data: s.daily.map(d => d.water), backgroundColor: '#42a5f5' },
+            { label: 'Fertilise / prune / repot', data: s.daily.map(d => d.other), backgroundColor: '#66bb6a' }] },
+        options: { scales: { x: { stacked: true, grid: { color: grid }, ticks: { maxTicksLimit: 10 } },
+                             y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: grid } } },
+                   plugins: { legend: { position: 'bottom' } } }
+    }));
+    charts.push(new Chart(document.getElementById('plantChart'), {
+        type: 'bar',
+        data: { labels: s.per_plant.map(p => p.nickname), datasets: [{ label: 'Waterings', data: s.per_plant.map(p => p.waterings_30d), backgroundColor: '#26a69a' }] },
+        options: { indexAxis: 'y', plugins: { legend: { display: false } },
+                   scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: grid } }, y: { grid: { display: false } } } }
+    }));
+}
+
+(async function () {
+    const r = await BB.api('stats');
+    if (!r.ok) {
+        const el = document.getElementById('statsError');
+        el.style.display = 'block';
+        el.textContent = r.data.message || r.data.error || 'Statistics are not available.';
+        return;
+    }
+    const s = r.data;
+    document.getElementById('tScore').textContent = s.care_score === null ? '-' : s.care_score + '%';
+    document.getElementById('tGrade').textContent = s.grade ? '· ' + s.grade : '';
+    document.getElementById('tStreak').textContent = s.streak;
+    document.getElementById('tWater').textContent = s.waterings_30d;
+    document.getElementById('tOver').textContent = s.overdue_count;
+    document.getElementById('neglected').innerHTML = s.most_neglected
+        ? `<a href="/plant/${Number(s.most_neglected.plant_id)}"><strong>${BB.esc(s.most_neglected.nickname)}</strong></a> is ${s.most_neglected.days_overdue} day(s) overdue. 😟`
+        : (s.plant_count ? 'None - every plant is on time! 🌿' : 'Add a plant to see this.');
+    draw(s);
+    document.addEventListener('bb-theme', () => draw(s));
+})();
+</script>{% endraw %}{% endblock %}

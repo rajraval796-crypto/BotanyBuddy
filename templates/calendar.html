@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Calendar{% endblock %}{% block body %}
+<h1 class="page-title">Care calendar</h1>
+<div class="page-sub">Past days show what you did. Today and later show what is due (watering, fertilising, pruning, repotting).</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-box calendar-big"><div id="bigCalendar"></div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-box"><div class="cal-detail" id="calDetail"></div></div>
+    </div>
+</div>
+{% endblock %}{% block js %}{% raw %}<script>BB.calendar(document.getElementById('bigCalendar'), { detailEl: document.getElementById('calDetail') });</script>{% endraw %}{% endblock %}

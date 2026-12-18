@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ plant.nickname }}{% endblock %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf() }}">{% endmacro %}
+{% block body %}
+<a href="/dashboard">&larr; Back to my garden</a>
+<h1 class="page-title">{{ plant.nickname }}</h1>
+<div class="row g-4"><div class="col-lg-8">
+<div class="card-box" data-card="{{ plant.id }}"><h5>Care schedule</h5>
+{% if live %}<div class="plant-status {{ live.status }}">{{ live.label }}</div>
+<table class="simple"><tr><td>Water</td><td>{{ live.label }}</td><td><button class="btn btn-sm btn-outline-success care-btn" data-type="water">Done today</button></td></tr>
+{% for c in live.care %}<tr><td>{{ c.type|title }}</td><td>{{ c.label }} (every {{ c.every_days }} days)</td><td><button class="btn btn-sm btn-outline-success care-btn" data-type="{{ c.type }}">Done today</button></td></tr>{% endfor %}</table>{% endif %}
+</div>
+<div class="card-box"><h5>Edit plant</h5>
+<form method="post" action="/plant/{{ plant.id }}/update" enctype="multipart/form-data" class="row g-3">{{ token() }}
+<label class="col-md-6">Name<input class="form-control" name="nickname" maxlength="100" required value="{{ plant.nickname }}"></label>
+<label class="col-md-6">Type<select class="form-select" name="plant_title"><option value="">-- not in the list --</option>{% for t in catalog %}<option {{ 'selected' if t == plant.plant_title }}>{{ t }}</option>{% endfor %}</select></label>
+<label class="col-md-6">Location<select class="form-select" name="location_type"><option value="indoor">Indoor</option><option value="outdoor" {{ 'selected' if plant.location_type == 'outdoor' }}>Outdoor</option></select></label>
+<label class="col-md-6"><input type="checkbox" name="smart_interval" value="1" {{ 'checked' if plant.smart_interval }}> Smart watering</label>
+<label class="col-6 col-md-3">Water (days)<input type="number" class="form-control" name="water_every_days" min="1" max="90" required value="{{ plant.water_every_days }}"></label>
+{% for k, v in sched.items() %}<label class="col-6 col-md-3">{{ k|title }} (days)<input type="number" class="form-control" name="every_{{ k }}" required value="{{ v }}"></label>{% endfor %}
+<label class="col-12">New photo<input type="file" class="form-control" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+<div class="col-12"><button class="btn btn-primary-bb">Save changes</button></div></form></div>
+{% if info %}<div class="card-box"><h5>Care guide: {{ info.title }}</h5><p><em>{{ info.scientific_name }}</em></p><p>{{ info.ovr1 }}</p><p>{{ info.req }}</p>
+<ul>{% for k in ['tip1','tip2','tip3','tip4'] %}{% if info[k] %}<li>{{ info[k] }}</li>{% endif %}{% endfor %}</ul></div>{% endif %}
+<div class="card-box" id="journal"><h5>Growth journal</h5>
+<form method="post" action="/plant/{{ plant.id }}/journal" enctype="multipart/form-data">{{ token() }}
+<textarea class="form-control mb-2" name="note" maxlength="1000" placeholder="New leaf today!"></textarea>
+<input type="file" class="form-control mb-2" name="photo" accept="image/jpeg,image/png,image/webp"><button class="btn btn-primary-bb">Add entry</button></form>
+{% for j in journal %}<div class="timeline-item"><small>{{ j.created_at.strftime('%d %b %Y, %H:%M') }}</small>
+<div style="white-space:pre-wrap">{{ j.note or '' }}</div>{% if j.photo %}<img src="/{{ j.photo }}" alt="Journal photo">{% endif %}
+<form method="post" action="/journal/{{ j.id }}/delete" onsubmit="return confirm('Delete this entry?')">{{ token() }}<button class="btn btn-link btn-sm text-danger p-0">Delete</button></form></div>
+{% else %}<p class="text-muted">No entries yet.</p>{% endfor %}</div>
+</div><div class="col-lg-4">
+<div class="card-box text-center">{% if plant.photo %}<img class="hero-img" src="/{{ plant.photo }}" alt="">{% elif info and info.image %}<img class="hero-img" src="/static/images/{{ info.image }}" alt="">{% endif %}</div>
+{% if plant.share_token %}<div class="card-box"><h5>Share this plant</h5><div id="qr"></div><a href="{{ url }}">Open public page</a></div>{% endif %}
+<div class="card-box"><h5>Recent care</h5>{% for h in history %}<div>{{ h.care_type|title }} - {{ h.done_on.strftime('%d %b %Y') }}</div>{% else %}<p class="text-muted">Nothing logged yet.</p>{% endfor %}</div>
+</div></div>
+{% endblock %}
+{% block js %}<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
+if (window.QRCode && document.getElementById('qr')) new QRCode(document.getElementById('qr'), { text: {{ url|tojson }}, width: 150, height: 150 });
+document.querySelectorAll('.care-btn').forEach(b => b.onclick = async () => {
+    const r = await BB.post('/api/water', { plant_id: {{ plant.id }}, care_type: b.dataset.type });
+    if (r.ok) location.reload(); else BB.toast('Could not save. Please try again.');
+});
+</script>{% endblock %}

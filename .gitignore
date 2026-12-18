@@ -1,0 +1,11 @@
+.env
+.secret_key
+*.db
+*.db-journal
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <title>Botany</title>  
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>{% raw %}
+
+     body {
+        font-family: 'Segoe UI', Tahoma,  Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: white;
+        background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+        overflow-x: hidden;
+    }
+
+    /* ===== HEADER / NAVBAR ===== */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 56px;
+        background: linear-gradient(135deg, rgba(36, 28, 80, 0.97) 0%, rgba(15, 12, 41, 0.99) 60%, rgba(26, 18, 66, 0.97) 100%);
+        backdrop-filter: blur(32px);
+        -webkit-backdrop-filter: blur(32px);
+        border-bottom: 1.5px solid rgba(159, 244, 255, 0.28);
+        box-shadow:
+            0 2px 0 rgba(226, 249, 132, 0.07),
+            0 10px 50px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(159, 244, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        animation: headerSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes headerSlide {
+        from { transform: translateY(-100%); opacity: 0; }
+        to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .nav-brand-icon {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #9ff4ff 0%, #e2f984 100%);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        color: #1a0f40;
+        box-shadow:
+            0 0 22px rgba(159, 244, 255, 0.55),
+            0 6px 20px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        flex-shrink: 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-brand:hover .nav-brand-icon {
+        transform: rotate(-8deg) scale(1.08);
+        box-shadow: 0 0 36px rgba(159, 244, 255, 0.75), 0 8px 28px rgba(0,0,0,0.4);
+    }
+
+    .nav-brand-text {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.85rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        background: linear-gradient(120deg, #ffffff 0%, #9ff4ff 50%, #e2f984 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        white-space: nowrap;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: rgba(210, 230, 255, 0.85);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding: 11px 20px;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        position: relative;
+    }
+
+    nav a i {
+        font-size: 0.82rem;
+        color: #9ff4ff;
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    nav a:hover {
+        color: #ffffff;
+        background: linear-gradient(135deg, rgba(159, 244, 255, 0.15) 0%, rgba(226, 249, 132, 0.08) 100%);
+        box-shadow:
+            inset 0 0 0 1px rgba(159, 244, 255, 0.35),
+            0 4px 18px rgba(159, 244, 255, 0.18);
+        transform: translateY(-2px);
+    }
+
+    nav a:hover i {
+        color: #e2f984;
+        transform: scale(1.2);
+    }
+
+    nav a::after { display: none; }
+    header::before { display: none; }
+
+    @keyframes slideDown {
+        from { transform: translateY(-100%); opacity: 0; }
+        to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .hero {
+        text-align: center;
+        padding: 80px 40px;
+        background: rgba(255, 255, 255, 0.1);
+        margin: 40px 20px;
+        border-radius: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(15px);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(159, 244, 255, 0.1) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        background: linear-gradient(45deg, #fff, #9ff4ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        opacity: 0.9;
+    }
+
+    .gallery {
+        padding: 60px 40px;
+    }
+
+    .gallery h2 {
+        text-align: center;
+        margin: 20px auto 60px auto;
+        font-size: 2.5rem;
+        background: linear-gradient(45deg, #fff, #e2f984);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+    }
+
+    .gallery h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(45deg, #9ff4ff, #e2f984);
+        border-radius: 2px;
+    }
+
+    .gallery-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 30px;
+        animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .gallery-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.8s ease;
+    }
+
+    .gallery-item:hover::before {
+        left: 100%;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 
+            0 20px 40px rgba(159, 244, 255, 0.3),
+            0 0 30px rgba(226, 249, 132, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        border-color: rgba(159, 244, 255, 0.5);
+    }   
+
+    .gallery-item img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 15px;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-item:hover img {
+        transform: scale(0.95);
+        box-shadow: 
+            0 15px 40px rgba(0, 0, 0, 0.4),
+            0 0 25px rgba(226, 249, 132, 0.4);
+    }
+
+    .gallery-item h3 {
+        margin-top: 20px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        background: linear-gradient(45deg, #fff, #9ff4ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Contact Section Styles */
+    .contact-section {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 60px 40px;
+        margin: 40px 20px;
+        border-radius: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .contact-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(159, 244, 255, 0.05) 0%, transparent 70%);
+        animation: rotate 25s linear infinite;
+        pointer-events: none;
+    }
+
+    .contact-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        background: linear-gradient(45deg, #fff, #9ff4ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        z-index: 1;
+    }
+
+    .contact-section h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(45deg, #9ff4ff, #e2f984);
+        border-radius: 2px;
+    }
+
+    .contact-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .contact-info-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px 20px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-info-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.8s ease;
+    }
+
+    .contact-info-item:hover::before {
+        left: 100%;
+    }
+
+    .contact-info-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 
+            0 20px 40px rgba(159, 244, 255, 0.3),
+            0 0 30px rgba(226, 249, 132, 0.2);
+        border-color: rgba(159, 244, 255, 0.5);
+    }
+
+    .contact-info-item .icon {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        background: linear-gradient(45deg, #9ff4ff, #e2f984);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .contact-info-item h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+        background: linear-gradient(45deg, #fff, #9ff4ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .contact-info-item p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 8px 0;
+        opacity: 0.9;
+        color: white;
+    }
+
+    .contact-cta {
+        margin-top: 40px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .contact-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #9ff4ff, #e2f984);
+        color: #0f0c29;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 10px 30px rgba(159, 244, 255, 0.3);
+    }
+
+    .contact-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .contact-button:hover::before {
+        left: 100%;
+    }
+
+    .contact-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(159, 244, 255, 0.4);
+        color: #0f0c29;
+        text-decoration: none;
+    }
+
+    footer {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        margin-top: 60px;
+        position: relative;
+    }   
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(159, 244, 255, 0.5), transparent);
+    }
+
+    footer p {
+        margin: 0;
+        font-size: 1.1rem;
+        opacity: 0.8;
+    }
+
+    .img {
+        width: 100%;
+        height: 81%;
+        border-radius: 15px;
+        padding: auto;
+    }
+
+    button {
+        background: #24243e;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        padding: 12px 24px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(159, 244, 255, 0.3);
+    }
+
+    .about-section {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .about-section a {
+        color: #9ff4ff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+
+    .about-section a:hover {
+        color: #e2f984;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(5px);
+        text-shadow: 0 0 10px rgba(226, 249, 132, 0.5);
+    }
+
+    /* Floating particles animation */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .particle {
+        position: absolute;
+        background: rgba(159, 244, 255, 0.1);
+        border-radius: 50%;
+        animation: float 15s infinite linear;
+    }
+
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; width: 4px; height: 4px; }
+    .particle:nth-child(2) { left: 20%; animation-delay: 2s; width: 6px; height: 6px; }
+    .particle:nth-child(3) { left: 30%; animation-delay: 4s; width: 3px; height: 3px; }
+    .particle:nth-child(4) { left: 40%; animation-delay: 6s; width: 5px; height: 5px; }
+    .particle:nth-child(5) { left: 50%; animation-delay: 8s; width: 4px; height: 4px; }
+    .particle:nth-child(6) { left: 60%; animation-delay: 10s; width: 6px; height: 6px; }
+    .particle:nth-child(7) { left: 70%; animation-delay: 12s; width: 3px; height: 3px; }
+    .particle:nth-child(8) { left: 80%; animation-delay: 14s; width: 5px; height: 5px; }
+    .particle:nth-child(9) { left: 90%; animation-delay: 0s; width: 4px; height: 4px; }
+    .particle:nth-child(10) { left: 100%; animation-delay: 2s; width: 6px; height: 6px; }
+    .particle:nth-child(11) { left: 110%; animation-delay: 4s; width: 3px; height: 3px; }
+    .particle:nth-child(12) { left: 120%; animation-delay: 6s; width: 5px; height: 5px; }
+    .particle:nth-child(13) { left: 130%; animation-delay: 0s; width: 4px; height: 4px; }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        nav ul {
+            gap: 15px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+        }
+
+        .gallery {
+            padding: 40px 20px;
+        }
+
+        .gallery h2 {
+            font-size: 2rem;
+        }
+
+        .contact-section {
+            margin: 30px 20px;
+            padding: 40px 20px;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+        }
+
+        .contact-info-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+       
+{% endraw %}</style> 
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header>
+        <a class="nav-brand" href="/">
+            <div class="nav-brand-icon"><i class="fas fa-seedling"></i></div>
+            <span class="nav-brand-text">Botany Buddy</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/plants"><i class="fas fa-leaf"></i> Plants</a></li>
+                <li><a href="/about"><i class="fas fa-users"></i> About Us</a></li>
+                <li><a href="/contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<div class="row" style="margin: 20px auto 20px auto;">
+    <div class="hero">
+            <h2><i class="fas fa-heart"></i> Welcome to Botany Buddy</h2>
+            <p>Discover essential tips to grow, care for, and love your plants.
+             Whether you're a beginner or a plant pro, we're here to help your garden thrive with expert guidance and passionate community support.</p> 
+    </div>
+
+{% if potd %}
+    <div class="hero potd" style="margin-bottom: 30px;">
+        <h2><i class="fas fa-star"></i> Plant of the Day</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:26px; align-items:center; justify-content:center;">
+            <img src="/static/images/{{ potd.image }}" alt="{{ potd.title }}"
+                 style="width:280px; max-width:100%; height:210px; object-fit:cover; border-radius:16px;"
+                 onerror="this.onerror=null;this.src='https://placehold.co/280x210/4CAF50/ffffff?text={{ potd.title|urlencode }}';">
+            <div style="max-width:520px; text-align:left;">
+                <h3 style="margin-bottom:4px;">{{ potd.title }}</h3>
+                <p style="font-style:italic; opacity:.8;">{{ potd.scientific_name }}</p>
+                <p>{{ potd.ovr1 }}</p>
+                <a class="contact-button" href="/plants?search={{ potd.title|urlencode }}"><i class="fas fa-leaf"></i> See care guide</a>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<div class="row gallery">
+        <h2><i class="fas fa-search"></i> Explore Our Plant Collection</h2>
+            <div class="col-lg-3">
+                <div class="gallery-item">
+                    <img src="/static/images/tulip.avif" alt="Beautiful Tulip Flowers" >
+                    <h3>TULIP</h3>
+                </div>
+            </div>
+                
+            <div class="col-lg-3">
+                <div class="gallery-item">
+                    <img src="/static/images/Columbine.avif" alt="Elegant Columbine Blooms" >
+                    <h3> COLUMBINE</h3>
+                </div>
+            </div>   
+
+            <div class="col-lg-3">
+                <div class="gallery-item">
+                    <img src="/static/images/dahlia.jpg" alt="Vibrant Dahlia Petals" >
+                    <h3>DAHLIA</h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="gallery-item">
+                    <img src="/static/images/lotus.jpg" alt="Vibrant Dahlia Petals" >
+                    <h3> LOTUS</h3>
+                </div>
+            </div>
+
+             
+        <div class="hero about-section">
+            <h2><i class="fas fa-info-circle"></i> About Us</h2>
+            
+            <p style="line-height: 200%; font-size: 1.2rem;">Welcome to "Botany Buddy," your trusted companion in the wonderful world of plants! We're passionate about empowering individuals with comprehensive plant care knowledge and fostering a thriving community for plant enthusiasts of all levels. Our mission focuses on accuracy, accessibility, continuous improvement, and unwavering community support.<br><br>
+              <u><strong><a href="/about"><i class="fas fa-arrow-right"></i> DISCOVER MORE ABOUT OUR JOURNEY...</a></strong></u></p>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="contact-section">
+            <h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; position: relative; z-index: 1;">
+                Have questions about plant care? Need expert advice? We're here to help your garden flourish!
+            </p>
+            
+            <div class="contact-info-grid">
+                <div class="contact-info-item">
+                    <div class="icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Plant Care Support</h3>
+                    <p>Expert guidance for all your botanical needs</p>
+                    <p>Available 24/7 for plant emergencies</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone Support</h3>
+                    <p><i class="fas fa-mobile-alt"></i> +91 98700 51278</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 98245 15152</p>
+                    <p>Call us for immediate plant care assistance</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visit Our Garden Center</h3>
+                    <p>The Interior Design Studio Company</p>
+                    <p>The Courtyard, Al Quoz 1</p>
+                    <p>Colorado, USA</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</p>
+                </div>
+            </div>
+            
+            <div class="contact-cta">
+                <a href="/contact" class="contact-button">
+                    <i class="fas fa-paper-plane"></i> Contact Us Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-copyright"></i> 2026 Botany Collection. All Rights Reserved. | Made with <i class="fas fa-heart" style="color: #e2f984;"></i> for Plant Lovers</p>
+    </footer>
+</div>
+
+<script>{% raw %}
+// Add smooth scrolling for navigation links
+document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        // Only prevent default if it's an internal link
+        if (this.getAttribute('href').startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});
+
+// Add parallax effect to hero section
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+    }
+});
+
+// Add intersection observer for gallery items
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.gallery-item').forEach(item => {
+    observer.observe(item);
+});
+
+// Add intersection observer for contact section
+document.querySelectorAll('.contact-info-item').forEach(item => {
+    observer.observe(item);
+});
+{% endraw %}</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block title %}Assistant{% endblock %}{% block body %}
+<h1 class="page-title">Ask Botany Buddy 💬</h1>
+<div class="page-sub">Ask anything about plant care. The assistant can see which plants are in your garden.</div>
+
+<div class="chat-box" id="chat">
+    <div class="bubble bot">Hi {{ session.username }}! 🌿 Ask me about watering, light, pests, repotting... For example: <em>"Why are my basil leaves turning yellow?"</em></div>
+</div>
+<form id="chatForm" class="d-flex gap-2 mt-3">
+    <input class="form-control" id="chatInput" maxlength="500" placeholder="Type your question..." autocomplete="off" required>
+    <button class="btn btn-primary-bb" id="chatSend"><i class="fas fa-paper-plane"></i></button>
+</form>
+{% endblock %}{% block js %}{% raw %}<script>
+const chat = document.getElementById('chat');
+const history = [];
+
+function bubble(role, text) {
+    const d = document.createElement('div');
+    d.className = 'bubble ' + (role === 'user' ? 'user' : 'bot');
+    d.textContent = text;                      // textContent = safe, never HTML
+    chat.appendChild(d);
+    chat.scrollTop = chat.scrollHeight;
+    return d;
+}
+
+document.getElementById('chatForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const input = document.getElementById('chatInput'), send = document.getElementById('chatSend');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    bubble('user', text);
+    history.push({ role: 'user', content: text });
+    const wait = bubble('bot', 'Thinking...');
+    send.disabled = true;
+    const r = await BB.api('chat', { method: 'POST', json: { messages: history } });
+    send.disabled = false;
+    if (!r.ok) {
+        history.pop();
+        wait.textContent = r.data.message || r.data.error || 'Something went wrong.';
+        return;
+    }
+    wait.textContent = r.data.reply || '(no answer)';
+    history.push({ role: 'assistant', content: r.data.reply || '' });
+});
+</script>{% endraw %}{% endblock %}

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CONTACT US</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>{% raw %}
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 177, 66, 0.6);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 56px;
+            background: linear-gradient(135deg, rgba(36, 28, 80, 0.97) 0%, rgba(15, 12, 41, 0.99) 60%, rgba(26, 18, 66, 0.97) 100%);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border-bottom: 1.5px solid rgba(159, 244, 255, 0.28);
+            box-shadow:
+                0 2px 0 rgba(226, 249, 132, 0.07),
+                0 10px 50px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(159, 244, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: headerSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes headerSlide {
+            from { transform: translateY(-100%); opacity: 0; }
+            to   { transform: translateY(0);     opacity: 1; }
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-brand-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #9ff4ff 0%, #e2f984 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: #1a0f40;
+            box-shadow:
+                0 0 22px rgba(159, 244, 255, 0.55),
+                0 6px 20px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-brand:hover .nav-brand-icon {
+            transform: rotate(-8deg) scale(1.08);
+            box-shadow: 0 0 36px rgba(159, 244, 255, 0.75), 0 8px 28px rgba(0,0,0,0.4);
+        }
+
+        .nav-brand-text {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            background: linear-gradient(120deg, #ffffff 0%, #9ff4ff 50%, #e2f984 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ffffff;
+        }
+
+        nav a {
+            color: rgba(210, 230, 255, 0.85);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 11px 20px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        nav a i {
+            font-size: 0.82rem;
+            color: #9ff4ff;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(159, 244, 255, 0.15) 0%, rgba(226, 249, 132, 0.08) 100%);
+            box-shadow:
+                inset 0 0 0 1px rgba(159, 244, 255, 0.35),
+                0 4px 18px rgba(159, 244, 255, 0.18);
+            transform: translateY(-2px);
+        }
+
+        nav a:hover i {
+            color: #e2f984;
+            transform: scale(1.2);
+        }
+
+        nav a:hover i { transform: scale(1.15); }
+        nav a::after  { display: none; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            color: #ffffff;
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 60px 40px;
+            margin: 50px auto;
+            max-width: 1200px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 5;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-header {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .contact-header h1 {
+            color: #ffb142;
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .contact-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb142, #ff6b42);
+            border-radius: 2px;
+        }
+
+        .contact-header p {
+            color: #666;
+            font-size: 1.1em;
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form-container {
+            padding: 0 20px;
+            margin-bottom: 50px;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 177, 66, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .form-group {
+            text-align: left;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 1em;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffb142;
+            box-shadow: 0 0 0 3px rgba(255, 177, 66, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .submit-button {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #ffb142, #ff6b42);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-button:hover::before {
+            left: 100%;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 177, 66, 0.4);
+        }
+
+        .contact-info-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 177, 66, 0.1) 0%, transparent 50%, rgba(255, 177, 66, 0.1) 100%);
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .contact-info-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .contact-info-item .icon {
+            font-size: 3em;
+            color: #ffb142;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .contact-info-item h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #ffb142;
+        }
+
+        .contact-info-item p {
+            font-size: 1em;
+            line-height: 1.6;
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+
+        .profile-img2 {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffb142;
+            box-shadow: 0 10px 30px rgba(255, 177, 66, 0.3);
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .profile-img2::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffb142, #ff6b42, #ffb142);
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-img2:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 40px rgba(255, 177, 66, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        footer p {
+            font-size: 1em;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .contact-form {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+            
+            .contact-section {
+                margin: 30px 20px;
+                padding: 40px 20px;
+            }
+            
+            .contact-header h1 {
+                font-size: 2.5em;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            nav a {
+                font-size: 16px;
+                padding: 8px 15px;
+            }
+            
+            header {
+                padding: 15px 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    {% endraw %}</style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 1.5s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 3.5s;"></div>
+    </div>
+
+  <header>
+        <a class="nav-brand" href="/">
+            <div class="nav-brand-icon"><i class="fas fa-seedling"></i></div>
+            <span class="nav-brand-text">Botany Buddy</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/plants"><i class="fas fa-leaf"></i> Plants</a></li>
+                <li><a href="/about"><i class="fas fa-users"></i> About Us</a></li>
+                <li><a href="/contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <div class="contact-section">
+        <div class="contact-header">
+            <h1>CONTACT US</h1>
+            <p>IF YOU HAVE ANY QUERIES, SUGGESTIONS OR FEEDBACK<br>PLEASE SUBMIT YOUR MESSAGE BELOW</p>
+        </div>
+
+        <div class="contact-form-container">
+            {% for m in get_flashed_messages() %}<div class='alert alert-info'>{{ m }}</div>{% endfor %}
+            <form class="contact-form" method="POST" action="/contact">
+                <input type="hidden" name="csrf" value="{{ csrf() }}">
+                <!-- honeypot: real people never see or fill this; spam bots do -->
+                <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" required maxlength="150" placeholder="Enter your email address" value="{{ session.email }}">
+                </div>
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="name" name="name" required maxlength="120" placeholder="Enter your full name" value="{{ session.username }}">
+                </div>
+                <div class="form-group full-width">
+                    <label for="message"><i class="fas fa-message"></i> Your Message</label>
+                    <textarea id="message" name="message" required maxlength="2000" placeholder="Tell us about your plants, questions, or feedback..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-paper-plane"></i> SUBMIT MESSAGE
+                </button>
+            </form>
+        </div>
+
+        <div class="contact-info-section">
+            <div class="contact-info-item">
+                <div class="icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>ABOUT SITE</h3>
+                <p>TAKING CARE ABOUT PLANTS</p>
+                <p>AND FLOWERS</p>
+                <p>Your trusted companion for plant care and botanical knowledge</p>
+            </div>
+            <div class="contact-info-item">
+                <div class="icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>PHONE NUMBER</h3>
+                <p><i class="fas fa-mobile-alt"></i> +91 98700 51278</p>
+                <p><i class="fas fa-phone-alt"></i> +91 98245 15152</p>
+                <p>Available 24/7 for plant emergencies</p>
+            </div>
+            <div class="contact-info-item">
+                <div class="icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>OUR OFFICE LOCATION</h3>
+                <p>The Interior Design Studio Company</p>
+                <p>The Courtyard, Al Quoz 1</p>
+                <p>Colorado, USA</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Botany Collection. All Rights Reserved. 🌱</p>
+    </footer>
+
+    <script>{% raw %}
+        // Add smooth scrolling and form validation
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            
+            if (!email || !name) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simple email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Simulate form submission
+            const button = document.querySelector('.submit-button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SENDING...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> MESSAGE SENT!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    document.querySelector('.contact-form').reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Add floating animation to particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            particle.style.opacity = Math.random() * 0.5 + 0.3;
+            document.querySelector('.particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 7000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+    {% endraw %}</script>
+</body>
+</html>
